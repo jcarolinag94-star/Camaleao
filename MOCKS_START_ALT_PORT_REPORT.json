@@ -1,0 +1,56 @@
+{
+  "action": "start_server_on_alternate_port",
+  "port": 5001,
+  "started": true,
+  "stdout": [
+    "\n",
+    "> entrelinhas-backend@0.1.0 start\n",
+    "> node server.js\n",
+    "\n",
+    "Server running on port 5001\n"
+  ],
+  "stderr": [
+    "Mongo error MongooseServerSelectionError: connect ECONNREFUSED 127.0.0.1:27017\n",
+    "    at _handleConnectionErrors \u001b[90m(/notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/\u001b[39mnode_modules/\u001b[4mmongoose\u001b[24m/lib/connection.js:816:11\u001b[90m)\u001b[39m\n",
+    "    at NativeConnection.openUri \u001b[90m(/notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/\u001b[39mnode_modules/\u001b[4mmongoose\u001b[24m/lib/connection.js:791:11\u001b[90m)\u001b[39m {\n",
+    "  reason: TopologyDescription {\n"
+  ],
+  "tests": {
+    "/auth/register": {
+      "method": "post",
+      "status_code": 404,
+      "text_snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /auth/register</pre>\n</body>\n</html>\n"
+    },
+    "/auth/login": {
+      "method": "post",
+      "status_code": 404,
+      "text_snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /auth/login</pre>\n</body>\n</html>\n"
+    },
+    "/posts": {
+      "method": "get",
+      "status_code": 404,
+      "text_snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /posts</pre>\n</body>\n</html>\n"
+    },
+    "/posts/": {
+      "method": "get",
+      "status_code": 404,
+      "text_snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /posts/</pre>\n</body>\n</html>\n"
+    },
+    "/posts/mock-post-1": {
+      "method": "get",
+      "status_code": 404,
+      "text_snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /posts/mock-post-1</pre>\n</body>\n</html>\n"
+    },
+    "/moderation/check": {
+      "method": "post",
+      "status_code": 404,
+      "text_snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /moderation/check</pre>\n</body>\n</html>\n"
+    },
+    "/": {
+      "method": "get",
+      "status_code": 200,
+      "text_snippet": "{\"status\":\"ok\",\"message\":\"Camaleão operacional sem dependência de banco\"}"
+    }
+  },
+  "errors": []
+}

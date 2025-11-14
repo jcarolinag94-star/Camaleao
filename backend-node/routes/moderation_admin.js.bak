@@ -1,0 +1,52 @@
+const express = require('express');
+const router = express.Router();
+const Post = require('../models/Post');
+const jwt = require('jsonwebtoken');
+const User = require('../models/User');
+
+// simple admin auth middleware (in production, create proper roles)
+const adminAuth = (req,res,next)=>{
+  const token = req.header('x-auth-token');
+  if(!token) return res.status(401).json({msg:'No token'});
+  try{
+    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'trocasegura123');
+    req.user = decoded;
+    // In this simple scaffold, treat any authenticated user as moderator/admin. For real app, check roles in DB.
+    next();
+  }catch(e){ return res.status(401).json({msg:'Token inválido'}); }
+};
+
+// list flagged posts
+router.get('/flagged', adminAuth, async (req,res)=>{
+  try{
+    const page = parseInt(req.query.page) || 1; const limit = Math.min(parseInt(req.query.limit)||20, 100);
+    const q = req.query.q || '';
+    const filter = {flagged:true};
+    if(q) filter.$or = [{title: new RegExp(q,'i')}, {content: new RegExp(q,'i')}];
+    const posts = await Post.find(filter).sort({createdAt:-1}).skip((page-1)*limit).limit(limit);
+    res.json(posts);
+  }catch(e){ console.error(e); res.status(500).send('Server error'); }
+});
+
+// approve post
+router.post('/approve/:id', adminAuth, async (req,res)=>{
+  try{
+    const p = await Post.findById(req.params.id);
+    if(!p) return res.status(404).json({msg:'Not found'});
+    p.approved = true; p.flagged = false;
+    await p.save();
+    res.json({ok:true, post:p});
+  }catch(e){ console.error(e); res.status(500).send('Server error'); }
+});
+
+// reject post (delete or mark rejected)
+router.post('/reject/:id', adminAuth, async (req,res)=>{
+  try{
+    const p = await Post.findById(req.params.id);
+    if(!p) return res.status(404).json({msg:'Not found'});
+    await p.remove();
+    res.json({ok:true, msg:'Post rejected and removed'});
+  }catch(e){ console.error(e); res.status(500).send('Server error'); }
+});
+
+module.exports = router;

@@ -1,0 +1,97 @@
+Rebuild initiated: Fri Nov 14 14:42:35 2025
+Step 1: Extraction & Analysis
+Base path: extracted_entrelinhas
+Total files scanned: 6266
+Total .js files: 2999
+CommonJS (require) occurrences: 2164
+ESM (import) occurrences: 370
+Files containing both require() and import statements:
+ - backend-node/node_modules/mocha/browser-entry.js
+ - backend-node/node_modules/mocha/mocha.js
+ - backend-node/node_modules/argparse/argparse.js
+ - backend-node/node_modules/lodash/templateSettings.js
+ - backend-node/node_modules/lodash/lodash.js
+ - backend-node/node_modules/lodash/template.js
+ - backend-node/node_modules/@noble/hashes/sha1.js
+ - backend-node/node_modules/@noble/hashes/hkdf.js
+ - backend-node/node_modules/@noble/hashes/sha256.js
+ - backend-node/node_modules/@noble/hashes/hmac.js
+ - backend-node/node_modules/@noble/hashes/_assert.js
+ - backend-node/node_modules/@noble/hashes/utils.js
+ - backend-node/node_modules/@noble/hashes/blake2b.js
+ - backend-node/node_modules/@noble/hashes/ripemd160.js
+ - backend-node/node_modules/@noble/hashes/sha512.js
+ - backend-node/node_modules/@noble/hashes/blake2s.js
+ - backend-node/node_modules/@mongodb-js/saslprep/dist/generate-code-points.js
+ - backend-node/node_modules/yargs-parser/build/lib/index.js
+ - backend-node/node_modules/yargs-parser/build/lib/yargs-parser.js
+ - backend-node/node_modules/mocha/lib/errors.js
+ - backend-node/node_modules/mocha/lib/suite.js
+ - backend-node/node_modules/mocha/lib/runner.js
+ - backend-node/node_modules/mocha/lib/mocha.js
+ - backend-node/node_modules/mocha/node_modules/minipass/dist/commonjs/index.js
+ - backend-node/node_modules/mocha/node_modules/debug/src/node.js
+ - backend-node/node_modules/mocha/lib/cli/run-helpers.js
+ - backend-node/node_modules/mocha/lib/cli/watch-run.js
+ - backend-node/node_modules/mocha/lib/cli/collect-files.js
+ - backend-node/node_modules/mocha/lib/reporters/html.js
+ - backend-node/node_modules/mocha/lib/reporters/progress.js
+ - backend-node/node_modules/mocha/lib/reporters/tap.js
+ - backend-node/node_modules/mocha/lib/reporters/landing.js
+ - backend-node/node_modules/mocha/lib/reporters/dot.js
+ - backend-node/node_modules/mocha/lib/reporters/spec.js
+ - backend-node/node_modules/mocha/lib/reporters/base.js
+ - backend-node/node_modules/mocha/lib/reporters/nyan.js
+ - backend-node/node_modules/mocha/lib/reporters/xunit.js
+ - backend-node/node_modules/mocha/lib/reporters/list.js
+ - backend-node/node_modules/mocha/lib/reporters/min.js
+ - backend-node/node_modules/mocha/lib/nodejs/esm-utils.js
+ - backend-node/node_modules/mocha/lib/nodejs/serializer.js
+ - backend-node/node_modules/mocha/lib/nodejs/parallel-buffered-runner.js
+ - backend-node/node_modules/mocha/lib/nodejs/reporters/parallel-buffered.js
+ - backend-node/node_modules/workerpool/src/worker.js
+ - backend-node/node_modules/workerpool/src/Pool.js
+ - backend-node/node_modules/workerpool/src/WorkerHandler.js
+ - backend-node/node_modules/workerpool/dist/worker.js
+ - backend-node/node_modules/workerpool/dist/workerpool.js
+ - backend-node/node_modules/ip-address/dist/ipv6.js
+ - backend-node/node_modules/ip-address/dist/ipv4.js
+ - backend-node/node_modules/ip-address/dist/v6/regular-expressions.js
+ - backend-node/node_modules/path-scurry/dist/commonjs/index.js
+ - backend-node/node_modules/path-scurry/dist/esm/index.js
+ - backend-node/node_modules/yargs/build/lib/yargs-factory.js
+ - backend-node/node_modules/yargs/build/lib/utils/apply-extends.js
+ - backend-node/node_modules/mongodb/lib/admin.js
+ - backend-node/node_modules/mongodb/lib/utils.js
+ - backend-node/node_modules/mongodb/lib/db.js
+ - backend-node/node_modules/mongodb/lib/mongo_client.js
+ - backend-node/node_modules/mongodb/lib/collection.js
+ - backend-node/node_modules/mongodb/lib/cmap/connection.js
+ - backend-node/node_modules/mongodb/lib/sdam/server.js
+ - backend-node/node_modules/https-proxy-agent/dist/agent.js
+ - backend-node/node_modules/https-proxy-agent/node_modules/debug/src/node.js
+ - backend-node/node_modules/superagent/node_modules/debug/src/node.js
+ - backend-node/node_modules/superagent/lib/node/index.js
+ - backend-node/node_modules/readable-stream/lib/_stream_readable.js
+ - backend-node/node_modules/package-json-from-dist/dist/commonjs/index.js
+ - backend-node/node_modules/node-fetch/lib/index.es.js
+ - backend-node/node_modules/jackspeak/dist/commonjs/index.js
+ - backend-node/node_modules/mquery/node_modules/debug/src/node.js
+ - backend-node/node_modules/stripe/cjs/StripeResource.js
+ - backend-node/node_modules/stripe/cjs/net/NodeHttpClient.js
+ - backend-node/node_modules/stripe/esm/net/NodeHttpClient.js
+ - backend-node/node_modules/agent-base/dist/src/index.js
+ - backend-node/node_modules/agent-base/node_modules/debug/src/node.js
+ - backend-node/node_modules/mongoose/dist/browser.umd.js
+ - backend-node/node_modules/mongoose/lib/index.js
+ - backend-node/node_modules/supertest/lib/test.js
+package.json type field: None
+
+Step 2: Structural Analysis Complete
+{"routes_detected_count": 15, "possible_server_entries": ["server.js"], "missing_dependencies_count": 0}
+Step 4: Rebuild server.js applied.
+Path: backend-node/server.js
+
+Step 6: Database decision made: USE_MOCKS
+Environment examples updated with USE_MOCKS=true
+Fri Nov 14 20:29:39 2025

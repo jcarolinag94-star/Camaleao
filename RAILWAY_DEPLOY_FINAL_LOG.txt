@@ -1,0 +1,94 @@
+RAILWAY DEPLOY — CAMALEÃO v1.0 — FINAL LOG (TEMPLATE)
+Modo: autonomia_assistida
+Gerado em: 2025-11-12T20:02:10.930956Z
+
+1) METADADOS DO DEPLOY
+- Operador: <seu_nome>
+- Método de Deploy: UI Railway (Deploy from GitHub) | ( ) CLI
+- Repositório/Branch: <org/repo>@<branch>
+- URL Público Railway: <https://seu-app.up.railway.app>
+- Build ID / Deployment ID (se disponível): <id>
+
+2) VARIÁVEIS DE AMBIENTE (PRODUÇÃO)
+NODE_ENV=production
+MONGO_URI=mongodb://localhost:27017/entrelinhas
+STRIPE_SECRET=mock_stripe_key
+JWT_SECRET=mock_jwt_secret
+PORT=(atribuída automaticamente pelo Railway)
+
+3) ETAPAS EXECUTADAS
+[ ] Conectar repositório no Railway
+[ ] Configurar variáveis de ambiente
+[ ] (Opcional) Plugin MongoDB configurado
+[ ] Iniciar Deploy
+[ ] Build finalizado sem erros
+[ ] Start finalizado sem erros
+
+4) LOGS DE BUILD (copie e cole aqui)
+----- INÍCIO LOG BUILD -----
+<cole aqui a saída de build/instalação do Railway>
+----- FIM LOG BUILD -----
+
+5) LOGS DE START/RUNTIME (copie e cole aqui)
+----- INÍCIO LOG START -----
+<cole aqui a saída do processo ao iniciar: "Server running on port ..." e avisos/erros>
+----- FIM LOG START -----
+
+6) SMOKE TESTS
+6.1 Health check
+Comando:
+curl -i https://<YOUR_URL>/
+Resultado (HTTP e corpo):
+<cole aqui>
+
+6.2 Auth register
+Comando:
+curl -i -X POST https://<YOUR_URL>/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"email":"test@example.com","password":"x"}'
+Resultado (HTTP e corpo):
+<cole aqui>
+
+6.3 Auth login
+Comando:
+curl -i -X POST https://<YOUR_URL>/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"test@example.com","password":"x"}'
+Resultado (HTTP e corpo):
+<cole aqui>
+
+6.4 Posts list
+Comando:
+curl -i https://<YOUR_URL>/api/posts
+Resultado (HTTP e corpo):
+<cole aqui>
+
+6.5 Moderation check
+Comando:
+curl -i -X POST https://<YOUR_URL>/api/moderation/check \
+  -H "Content-Type: application/json" \
+  -d '{"text":"teste"}'
+Resultado (HTTP e corpo):
+<cole aqui>
+
+7) RESULTADO ESPERADO (com mocks ativos)
+- GET /            → 200 {"status":"ok", ...}
+- POST /api/auth/register → 201 {"ok":true, ...}
+- POST /api/auth/login    → 200 {"ok":true, ...}
+- GET  /api/posts         → 200 {"ok":true, posts:[ ... ]}
+- POST /api/moderation/check → 200 {"ok":true, allowed:true, ...}
+Observação: logs podem conter avisos de conexão Mongo (ECONNREFUSED) — esperado no modo mock com MONGO_URI apontando para localhost.
+
+8) INCIDENTES/ERROS CRÍTICOS (se houver)
+- <descreva aqui ou escreva "Nenhum">
+
+9) VALIDAÇÃO FINAL
+- Status de implantação: PRODUÇÃO VALIDADA | ( ) Em Análise | ( ) Reprovada
+- Validador: <seu_nome>
+- Data/Hora da Validação: 2025-11-12T20:02:10.930988Z
+
+10) ANEXOS/REFERÊNCIAS
+- Trechos de logs adicionais:
+<cole aqui se necessário>
+
+FIM DO ARQUIVO

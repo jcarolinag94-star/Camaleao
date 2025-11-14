@@ -1,0 +1,77 @@
+const express = require('express');
+const router = express.Router();
+const jwt = require('jsonwebtoken');
+const Post = require('../models/Post');
+const fetch = require('node-fetch'); // optional, for calling moderation internally
+
+const User = require('../models/User');
+
+// middleware auth
+const auth = (req,res,next)=>{
+  const token = req.header('x-auth-token');
+  if(!token) return res.status(401).json({msg:'No token'});
+  try{
+    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'trocasegura123');
+    req.user = decoded;
+    next();
+  }catch(e){
+    return res.status(401).json({msg:'Token inválido'});
+  }
+};
+
+// create post
+router.post('/', auth, async (req,res)=>{
+  try{
+    const {title, content, category, isAdult} = req.body;
+      // moderation check (call local moderation endpoint)
+      let flagged = false;
+      try{
+        const modRes = await fetch((process.env.INTERNAL_API_URL || 'http://localhost:4000') + '/api/moderation/check', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({title, content})});
+        const modJson = await modRes.json();
+        flagged = !!modJson.flagged;
+      }catch(e){ console.warn('Moderation check failed', e); }
+
+    const user = await User.findById(req.user.id);
+    const post = new Post({
+        approved: !flagged,
+        flagged: !!flagged,
+
+      authorName: user ? user.name || 'Anônimo' : 'Anônimo',
+      authorId: user ? user._id : undefined,
+      title, content, category, isAdult: !!isAdult
+    });
+    await post.save();
+    res.json(post);
+  }catch(e){
+    console.error(e);
+    res.status(500).send('Server error');
+  }
+});
+
+// list posts (optionally filter adult=false)
+router.get('/', async (req,res)=>{
+  try{
+    const onlyPublic = req.query.onlyPublic === 'true';
+    let q = {};
+    if(onlyPublic) q.isAdult = false;
+    const posts = await Post.find(q).sort({createdAt:-1}).limit(200);
+    res.json(posts);
+  }catch(e){
+    console.error(e);
+    res.status(500).send('Server error');
+  }
+});
+
+// get single post
+router.get('/:id', async (req,res)=>{
+  try{
+    const p = await Post.findById(req.params.id);
+    if(!p) return res.status(404).json({msg:'Not found'});
+    res.json(p);
+  }catch(e){
+    console.error(e);
+    res.status(500).send('Server error');
+  }
+});
+
+module.exports = router;

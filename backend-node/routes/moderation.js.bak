@@ -1,0 +1,26 @@
+const express = require('express');
+const router = express.Router();
+
+// Simple blacklist (expandable)
+const blacklist = ['palavrão1','palavrão2','idiota','burro']; // replace with real words in PT-BR
+
+function containsBlacklisted(text){
+  if(!text) return false;
+  const low = text.toLowerCase();
+  return blacklist.some(w => low.includes(w));
+}
+
+// Endpoint to check content before publishing
+router.post('/check', (req,res)=>{
+  try{
+    const {title, content} = req.body;
+    const flagged = containsBlacklisted((title||'') + ' ' + (content||''));
+    // Placeholder: you could call Perspective API or a moderation SaaS here
+    res.json({ok:true, flagged, reason: flagged ? 'Conteúdo contém palavras potencialmente ofensivas' : null});
+  }catch(e){
+    console.error(e);
+    res.status(500).send('Server error');
+  }
+});
+
+module.exports = router;

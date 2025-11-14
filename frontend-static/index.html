@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entre Linhas e Silêncios</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header"><div class="container">
+<a class="brand" href="index.html">Entre Linhas e Silêncios</a>
+<nav><a href="library.html">Biblioteca</a><a href="write.html">Escreva</a><a href="adult.html">+18</a></nav>
+</div></header>
+<main class="container main">
+<section class="hero"><h1>Entre o que se diz e o que se sente, há um lugar.</h1>
+<p>Um refúgio literário para quem escreve e precisa ser ouvido. Sem julgamentos. Apenas escuta.</p>
+<a class="cta" href="write.html">Escreva o seu silêncio</a></section>
+<section class="highlights"><h2>Destaques</h2><div id="featured"></div></section>
+</main>
+<script>
+const API = localStorage.getItem('API_URL') || 'http://localhost:4000';
+async function loadFeatured(){
+  try{
+    const res = await fetch(API + '/api/posts?onlyPublic=true');
+    const posts = await res.json();
+    const container = document.getElementById('featured');
+    if(!posts || posts.length===0) container.innerHTML='<p>Nenhum texto ainda.</p>';
+    else container.innerHTML = posts.slice(0,3).map(p=>`<article class="card"><h3>${p.title||'Sem título'}</h3><p class="excerpt">${(p.content||'').slice(0,120)}</p><a href="library.html">Ler</a></article>`).join('');
+  }catch(e){
+    console.error(e);
+    document.getElementById('featured').innerHTML='<p>Erro ao carregar.</p>';
+  }
+}
+loadFeatured();
+</script>
+</body></html>

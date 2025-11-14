@@ -1,0 +1,8 @@
+{
+  "action": "fix_mocha_test_path_and_rerun",
+  "test_script_set": "mocha --exit tests --recursive",
+  "npm_available": true,
+  "test_returncode": 0,
+  "test_stdout": "\n\u001b[0m\u001b[0m\n\u001b[0m  smoke\u001b[0m\n  \u001b[32m  \u001b[32m✔\u001b[39m\u001b[0m\u001b[90m GET / should return 200\u001b[0m\n\n\n\u001b[92m \u001b[0m\u001b[32m 1 passing\u001b[0m\u001b[90m (25ms)\u001b[0m\n\n",
+  "test_stderr": "Stripe secret not configured. Payments endpoints will not work until STRIPE_SECRET is set.\n"
+}

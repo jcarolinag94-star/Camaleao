@@ -1,0 +1,42 @@
+require('dotenv').config();
+const express = require('express');
+const mongoose = require('mongoose');
+const cors = require('cors');
+const authRoutes = require('./routes/auth');
+const postRoutes = require('./routes/posts');
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+const PORT = process.env.PORT || 4000;
+const MONGO = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/entrelinhas';
+
+mongoose.connect(MONGO, {useNewUrlParser:true, useUnifiedTopology:true})
+  .then(()=> console.log('MongoDB connected'))
+  .catch(err=> console.error('Mongo error', err));
+
+app.use('/api/auth', authRoutes);
+app.use('/api/posts', postRoutes);
+const magicRoutes = require('./routes/magic');
+app.use('/api/magic', magicRoutes);
+const moderationRoutes = require('./routes/moderation');
+app.use('/api/moderation', moderationRoutes);
+const modAdmin = require('./routes/moderation_admin');
+app.use('/api/moderation_admin', modAdmin);
+const modLogs = require('./routes/moderation_logs');
+app.use('/api/moderation_logs', modLogs);
+const paymentsRoutes = require('./routes/payments');
+app.use('/api/payments', paymentsRoutes);
+const webhookRoutes = require('./routes/webhook');
+app.use('/api/webhooks', webhookRoutes);
+const webhookAdv = require('./routes/webhook_advanced');
+app.use('/api/webhooks/advanced', webhookAdv);
+
+app.get('/', (req,res)=> res.send({ok:true, msg:'Entre Linhas API'}));
+
+module.exports = app;
+if (require.main === module) {
+  app.listen(PORT, () => console.log('Server running on port', PORT));
+}
+

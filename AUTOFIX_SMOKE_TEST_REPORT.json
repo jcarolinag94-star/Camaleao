@@ -1,0 +1,20 @@
+{
+  "action": "create_smoke_test_and_run",
+  "backend_exists": true,
+  "server_modified": true,
+  "server_backup_exists": false,
+  "server_size": 1522,
+  "test_script_added": true,
+  "smoke_test_created": true,
+  "npm_available": true,
+  "install_result": {
+    "returncode": 0,
+    "stdout_tail": "",
+    "stderr_tail": ""
+  },
+  "test_result": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "\u001b[31mError: No test files found: \"test\"\u001b[39m\n"
+  }
+}

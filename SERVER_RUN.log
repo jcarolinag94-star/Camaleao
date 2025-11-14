@@ -1,0 +1,32 @@
+STDOUT:
+
+> entrelinhas-backend@0.1.0 start
+> node server.js
+
+
+
+STDERR:
+node:internal/modules/cjs/loader:1386
+  throw err;
+  ^
+
+Error: Cannot find module 'morgan'
+Require stack:
+- /notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/server.js
+[90m    at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)[39m
+[90m    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)[39m
+[90m    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)[39m
+[90m    at Function._load (node:internal/modules/cjs/loader:1192:37)[39m
+[90m    at TracingChannel.traceSync (node:diagnostics_channel:328:14)[39m
+[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)[39m
+[90m    at Module.require (node:internal/modules/cjs/loader:1463:12)[39m
+[90m    at require (node:internal/modules/helpers:147:16)[39m
+    at Object.<anonymous> [90m(/notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/[39mserver.js:12:16[90m)[39m
+[90m    at Module._compile (node:internal/modules/cjs/loader:1706:14)[39m {
+  code: [32m'MODULE_NOT_FOUND'[39m,
+  requireStack: [
+    [32m'/notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/server.js'[39m
+  ]
+}
+
+Node.js v22.21.0

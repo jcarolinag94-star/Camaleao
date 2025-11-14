@@ -1,0 +1,22 @@
+name: Backend CI & Deploy (Render)
+on:
+  push:
+    paths:
+      - 'backend-node/**'
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install dependencies
+        run: |
+          cd backend-node
+          npm install
+      - name: Lint (optional)
+        run: echo "Add tests/lint steps as needed."
+      - name: Deploy hint
+        run: echo "To deploy to Render, connect the repository to Render and set build/start commands as in render.yaml."

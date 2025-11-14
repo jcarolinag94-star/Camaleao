@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+  backend:
+    build: ./backend-node
+    environment:
+      - MONGO_URI=${MONGO_URI} # set to your MongoDB Atlas connection string (replace <password> and DB name)
+      - JWT_SECRET=${JWT_SECRET}
+      - STRIPE_SECRET=${STRIPE_SECRET}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASS=${SMTP_PASS}
+    ports:
+      - "4000:4000"
+    restart: unless-stopped

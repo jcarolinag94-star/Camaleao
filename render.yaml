@@ -1,0 +1,9 @@
+# Render service manifest (backend API)
+services:
+  - type: web
+    name: entrelinhas-backend
+    env: node
+    plan: free
+    buildCommand: 'npm install'
+    startCommand: 'npm start'
+    repo: <YOUR_REPOSITORY_URL> # replace with your git repo

@@ -1,0 +1,66 @@
+const express = require('express');
+const router = express.Router();
+const jwt = require('jsonwebtoken');
+const User = require('../models/User');
+// nodemailer for sending emails (configure SMTP in env)
+const nodemailer = require('nodemailer');
+
+// endpoint to request magic link
+router.post('/request', async (req,res)=>{
+  try{
+    const {email, name} = req.body;
+    if(!email) return res.status(400).json({msg:'Email required'});
+    let user = await User.findOne({email});
+    if(!user){
+      user = new User({email, name, isAdultConfirmed:false});
+      await user.save();
+    }
+    const token = jwt.sign({id:user._id}, process.env.JWT_SECRET || 'trocasegura123', {expiresIn:'15m'});
+    const link = `${process.env.FRONTEND_URL || 'http://localhost:3000'}/magic-verify.html?token=${token}`;
+    // send email with nodemailer (configure SMTP in .env)
+    try{
+      if(process.env.SMTP_HOST){
+        const transporter = nodemailer.createTransport({
+          host: process.env.SMTP_HOST,
+          port: process.env.SMTP_PORT || 587,
+          secure: false,
+          auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
+        });
+        await transporter.sendMail({
+          from: process.env.SMTP_FROM || 'no-reply@entrelinhasesilencios.example',
+          to: email,
+          subject: 'Seu link de acesso — Entre Linhas e Silêncios',
+          text: `Use este link para entrar: ${link}`,
+          html: `<p>Use este link para entrar: <a href="${link}">${link}</a></p>`
+        });
+      } else {
+        console.warn('SMTP não configurado — imprima o link para testes:', link);
+      }
+    }catch(err){
+      console.error('Erro enviando email', err);
+    }
+    res.json({ok:true, msg:'Magic link enviado (se SMTP estiver configurado).', link});
+  }catch(e){
+    console.error(e);
+    res.status(500).send('Server error');
+  }
+});
+
+// verify magic link (front-end will call to exchange token for auth token)
+router.post('/verify', async (req,res)=>{
+  try{
+    const {token} = req.body;
+    if(!token) return res.status(400).json({msg:'Token required'});
+    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'trocasegura123');
+    const user = await User.findById(decoded.id);
+    if(!user) return res.status(404).json({msg:'User not found'});
+    // create auth token (longer-lived)
+    const authToken = jwt.sign({id:user._id}, process.env.JWT_SECRET || 'trocasegura123', {expiresIn:'7d'});
+    res.json({token: authToken, user:{id:user._id, name:user.name, isAdultConfirmed:user.isAdultConfirmed}});
+  }catch(e){
+    console.error(e);
+    res.status(400).json({msg:'Invalid or expired token'});
+  }
+});
+
+module.exports = router;

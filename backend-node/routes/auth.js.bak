@@ -1,0 +1,47 @@
+const express = require('express');
+const router = express.Router();
+const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
+const { body, validationResult } = require('express-validator');
+const User = require('../models/User');
+
+// register
+router.post('/register', [
+  body('email').isEmail().optional({nullable:true}),
+  body('password').isLength({min:6}).optional({nullable:true})
+], async (req,res)=>{
+  const errors = validationResult(req);
+  if(!errors.isEmpty()) return res.status(400).json({errors: errors.array()});
+  try{
+    const {name,email,password,isAdultConfirmed} = req.body;
+    let user = new User({name,email, isAdultConfirmed: !!isAdultConfirmed});
+    if(password){
+      const salt = await bcrypt.genSalt(10);
+      user.password = await bcrypt.hash(password, salt);
+    }
+    await user.save();
+    const token = jwt.sign({id:user._id}, process.env.JWT_SECRET || 'trocasegura123', {expiresIn:'7d'});
+    res.json({token, user:{id:user._id, name:user.name, isAdultConfirmed:user.isAdultConfirmed}});
+  }catch(e){
+    console.error(e);
+    res.status(500).send('Server error');
+  }
+});
+
+// login (email + password)
+router.post('/login', async (req,res)=>{
+  try{
+    const {email,password} = req.body;
+    const user = await User.findOne({email});
+    if(!user) return res.status(400).json({msg:'Credenciais inválidas'});
+    const match = await bcrypt.compare(password, user.password || '');
+    if(!match) return res.status(400).json({msg:'Credenciais inválidas'});
+    const token = jwt.sign({id:user._id}, process.env.JWT_SECRET || 'trocasegura123', {expiresIn:'7d'});
+    res.json({token, user:{id:user._id, name:user.name, isAdultConfirmed:user.isAdultConfirmed}});
+  }catch(e){
+    console.error(e);
+    res.status(500).send('Server error');
+  }
+});
+
+module.exports = router;

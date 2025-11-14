@@ -1,0 +1,27 @@
+{
+  "action": "start_temp_mongo_and_test",
+  "container_name": "camaleao_mongo",
+  "mongo_image": "mongo:6",
+  "mongo_port": 27017,
+  "db_name": "entrelinhas",
+  "set_env_vars": {
+    "MONGO_URI": "mongodb://localhost:27017/entrelinhas",
+    "STRIPE_SECRET": "sk_placeholder_key"
+  },
+  "docker_available": false,
+  "docker_commands": [],
+  "container_started": false,
+  "container_id": null,
+  "container_logs": null,
+  "server": {
+    "started": false,
+    "stdout": [],
+    "stderr": [],
+    "port": 4000
+  },
+  "endpoint_tests": {},
+  "errors": [
+    "docker_not_found_in_path",
+    "mongo_not_ready_or_failed_to_start"
+  ]
+}

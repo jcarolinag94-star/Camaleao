@@ -1,0 +1,306 @@
+{
+  "action": "map_and_test_routes",
+  "routes_found": [],
+  "server_global_routes": [
+    {
+      "method": "get",
+      "path": "/"
+    }
+  ],
+  "tests": {
+    "/auth/register": {
+      "method": "post",
+      "status_code": 404,
+      "text_snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /auth/register</pre>\n</body>\n</html>\n"
+    },
+    "/auth/login": {
+      "method": "post",
+      "status_code": 404,
+      "text_snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /auth/login</pre>\n</body>\n</html>\n"
+    },
+    "/magic/request": {
+      "method": "post",
+      "status_code": 404,
+      "text_snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /magic/request</pre>\n</body>\n</html>\n"
+    },
+    "/magic/verify": {
+      "method": "post",
+      "status_code": 404,
+      "text_snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /magic/verify</pre>\n</body>\n</html>\n"
+    },
+    "/moderation/check": {
+      "method": "post",
+      "status_code": 404,
+      "text_snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /moderation/check</pre>\n</body>\n</html>\n"
+    },
+    "/moderation_admin/flagged": {
+      "method": "get",
+      "status_code": 404,
+      "text_snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /moderation_admin/flagged</pre>\n</body>\n</html>\n"
+    },
+    "/moderation_admin/approve/:id": {
+      "method": "post",
+      "status_code": 404,
+      "text_snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /moderation_admin/approve/:id</pre>\n</body>\n</html>\n"
+    },
+    "/moderation_admin/reject/:id": {
+      "method": "post",
+      "status_code": 404,
+      "text_snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /moderation_admin/reject/:id</pre>\n</body>\n</html>\n"
+    },
+    "/moderation_logs/comment/:postId": {
+      "method": "post",
+      "status_code": 404,
+      "text_snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /moderation_logs/comment/:postId</pre>\n</body>\n</html>\n"
+    },
+    "/payments/create-checkout-session": {
+      "method": "post",
+      "status_code": 404,
+      "text_snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /payments/create-checkout-session</pre>\n</body>\n</html>\n"
+    },
+    "/posts/": {
+      "method": "get",
+      "status_code": 404,
+      "text_snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /posts/</pre>\n</body>\n</html>\n"
+    },
+    "/posts/:id": {
+      "method": "get",
+      "status_code": 404,
+      "text_snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /posts/:id</pre>\n</body>\n</html>\n"
+    },
+    "/webhook/stripe-webhook": {
+      "method": "post",
+      "status_code": 404,
+      "text_snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /webhook/stripe-webhook</pre>\n</body>\n</html>\n"
+    },
+    "/webhook_advanced/stripe-webhook-advanced": {
+      "method": "post",
+      "status_code": 404,
+      "text_snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /webhook_advanced/stripe-webhook-advanced</pre>\n</body>\n</html>\n"
+    },
+    "/": {
+      "method": "get",
+      "status_code": 200,
+      "text_snippet": "{\"status\":\"ok\",\"message\":\"Camaleão operacional sem dependência de banco\"}"
+    }
+  },
+  "errors": [],
+  "route_files": [
+    "routes/auth.js",
+    "routes/magic.js",
+    "routes/moderation.js",
+    "routes/moderation_admin.js",
+    "routes/moderation_logs.js",
+    "routes/payments.js",
+    "routes/posts.js",
+    "routes/webhook.js",
+    "routes/webhook_advanced.js"
+  ],
+  "route_file_defs": {
+    "routes/auth.js": [
+      {
+        "method": "post",
+        "path": "/register"
+      },
+      {
+        "method": "post",
+        "path": "/login"
+      }
+    ],
+    "routes/magic.js": [
+      {
+        "method": "post",
+        "path": "/request"
+      },
+      {
+        "method": "post",
+        "path": "/verify"
+      }
+    ],
+    "routes/moderation.js": [
+      {
+        "method": "post",
+        "path": "/check"
+      }
+    ],
+    "routes/moderation_admin.js": [
+      {
+        "method": "get",
+        "path": "/flagged"
+      },
+      {
+        "method": "post",
+        "path": "/approve/:id"
+      },
+      {
+        "method": "post",
+        "path": "/reject/:id"
+      }
+    ],
+    "routes/moderation_logs.js": [
+      {
+        "method": "post",
+        "path": "/comment/:postId"
+      }
+    ],
+    "routes/payments.js": [
+      {
+        "method": "post",
+        "path": "/create-checkout-session"
+      }
+    ],
+    "routes/posts.js": [
+      {
+        "method": "post",
+        "path": "/"
+      },
+      {
+        "method": "get",
+        "path": "/"
+      },
+      {
+        "method": "get",
+        "path": "/:id"
+      }
+    ],
+    "routes/webhook.js": [
+      {
+        "method": "post",
+        "path": "/stripe-webhook"
+      }
+    ],
+    "routes/webhook_advanced.js": [
+      {
+        "method": "post",
+        "path": "/stripe-webhook-advanced"
+      }
+    ]
+  },
+  "endpoints_detected": [
+    {
+      "method": "post",
+      "file": "routes/auth.js",
+      "route_path": "/register",
+      "base": "/auth",
+      "full_path": "/auth/register"
+    },
+    {
+      "method": "post",
+      "file": "routes/auth.js",
+      "route_path": "/login",
+      "base": "/auth",
+      "full_path": "/auth/login"
+    },
+    {
+      "method": "post",
+      "file": "routes/magic.js",
+      "route_path": "/request",
+      "base": "/magic",
+      "full_path": "/magic/request"
+    },
+    {
+      "method": "post",
+      "file": "routes/magic.js",
+      "route_path": "/verify",
+      "base": "/magic",
+      "full_path": "/magic/verify"
+    },
+    {
+      "method": "post",
+      "file": "routes/moderation.js",
+      "route_path": "/check",
+      "base": "/moderation",
+      "full_path": "/moderation/check"
+    },
+    {
+      "method": "get",
+      "file": "routes/moderation_admin.js",
+      "route_path": "/flagged",
+      "base": "/moderation_admin",
+      "full_path": "/moderation_admin/flagged"
+    },
+    {
+      "method": "post",
+      "file": "routes/moderation_admin.js",
+      "route_path": "/approve/:id",
+      "base": "/moderation_admin",
+      "full_path": "/moderation_admin/approve/:id"
+    },
+    {
+      "method": "post",
+      "file": "routes/moderation_admin.js",
+      "route_path": "/reject/:id",
+      "base": "/moderation_admin",
+      "full_path": "/moderation_admin/reject/:id"
+    },
+    {
+      "method": "post",
+      "file": "routes/moderation_logs.js",
+      "route_path": "/comment/:postId",
+      "base": "/moderation_logs",
+      "full_path": "/moderation_logs/comment/:postId"
+    },
+    {
+      "method": "post",
+      "file": "routes/payments.js",
+      "route_path": "/create-checkout-session",
+      "base": "/payments",
+      "full_path": "/payments/create-checkout-session"
+    },
+    {
+      "method": "post",
+      "file": "routes/posts.js",
+      "route_path": "/",
+      "base": "/posts",
+      "full_path": "/posts/"
+    },
+    {
+      "method": "get",
+      "file": "routes/posts.js",
+      "route_path": "/",
+      "base": "/posts",
+      "full_path": "/posts/"
+    },
+    {
+      "method": "get",
+      "file": "routes/posts.js",
+      "route_path": "/:id",
+      "base": "/posts",
+      "full_path": "/posts/:id"
+    },
+    {
+      "method": "post",
+      "file": "routes/webhook.js",
+      "route_path": "/stripe-webhook",
+      "base": "/webhook",
+      "full_path": "/webhook/stripe-webhook"
+    },
+    {
+      "method": "post",
+      "file": "routes/webhook_advanced.js",
+      "route_path": "/stripe-webhook-advanced",
+      "base": "/webhook_advanced",
+      "full_path": "/webhook_advanced/stripe-webhook-advanced"
+    },
+    {
+      "method": "get",
+      "file": "server.js",
+      "route_path": "/",
+      "base": "",
+      "full_path": "/"
+    }
+  ],
+  "start_stdout": [
+    "\n",
+    "> entrelinhas-backend@0.1.0 start\n",
+    "> node server.js\n",
+    "\n",
+    "Server running on port 4000\n"
+  ],
+  "start_stderr": [
+    "Stripe secret not configured. Payments endpoints will not work until STRIPE_SECRET is set.\n",
+    "Mongo error MongooseServerSelectionError: connect ECONNREFUSED 127.0.0.1:27017\n",
+    "    at _handleConnectionErrors \u001b[90m(/notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/\u001b[39mnode_modules/\u001b[4mmongoose\u001b[24m/lib/connection.js:816:11\u001b[90m)\u001b[39m\n",
+    "    at NativeConnection.openUri \u001b[90m(/notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/\u001b[39mnode_modules/\u001b[4mmongoose\u001b[24m/lib/connection.js:791:11\u001b[90m)\u001b[39m {\n"
+  ]
+}

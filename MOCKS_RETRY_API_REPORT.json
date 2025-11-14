@@ -1,0 +1,76 @@
+{
+  "action": "start_and_test_api_routes_retry",
+  "port": 5001,
+  "started": true,
+  "stdout": [
+    "\n",
+    "> entrelinhas-backend@0.1.0 start\n",
+    "> node server.js\n",
+    "\n",
+    "Server running on port 5001\n"
+  ],
+  "stderr": [
+    "Mongo error MongooseServerSelectionError: connect ECONNREFUSED 127.0.0.1:27017\n",
+    "    at _handleConnectionErrors \u001b[90m(/notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/\u001b[39mnode_modules/\u001b[4mmongoose\u001b[24m/lib/connection.js:816:11\u001b[90m)\u001b[39m\n",
+    "    at NativeConnection.openUri \u001b[90m(/notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/\u001b[39mnode_modules/\u001b[4mmongoose\u001b[24m/lib/connection.js:791:11\u001b[90m)\u001b[39m {\n",
+    "  reason: TopologyDescription {\n"
+  ],
+  "tests": {
+    "/api/auth/register": {
+      "method": "post",
+      "status_code": 201,
+      "text_snippet": "{\"ok\":true,\"user\":{\"id\":\"mock-user-1\",\"email\":\"user@example.com\"}}"
+    },
+    "/api/auth/login": {
+      "method": "post",
+      "status_code": 200,
+      "text_snippet": "{\"ok\":true,\"token\":\"mock-jwt-token\",\"user\":{\"id\":\"mock-user-1\"}}"
+    },
+    "/api/posts": {
+      "method": "get",
+      "status_code": 200,
+      "text_snippet": "{\"ok\":true,\"posts\":[{\"id\":\"mock-post-1\",\"title\":\"Mock Title\"}]}"
+    },
+    "/api/posts/": {
+      "method": "get",
+      "status_code": 200,
+      "text_snippet": "{\"ok\":true,\"posts\":[{\"id\":\"mock-post-1\",\"title\":\"Mock Title\"}]}"
+    },
+    "/api/posts/mock-post-1": {
+      "method": "get",
+      "status_code": 200,
+      "text_snippet": "{\"ok\":true,\"post\":{\"id\":\"mock-post-1\",\"title\":\"Mock Title\"}}"
+    },
+    "/api/moderation/check": {
+      "method": "post",
+      "status_code": 200,
+      "text_snippet": "{\"ok\":true,\"allowed\":true,\"reason\":\"mocked\"}"
+    },
+    "/api/magic/request": {
+      "method": "post",
+      "status_code": 200,
+      "text_snippet": "{\"ok\":true,\"message\":\"verification_requested\",\"id\":\"mock-verif-1\"}"
+    },
+    "/api/payments/create-checkout-session": {
+      "method": "post",
+      "status_code": 200,
+      "text_snippet": "{\"ok\":true,\"sessionId\":\"mock_session_123\"}"
+    },
+    "/api/webhooks/stripe-webhook": {
+      "method": "post",
+      "status_code": 200,
+      "text_snippet": "ok"
+    },
+    "/api/webhooks/advanced/stripe-webhook-advanced": {
+      "method": "post",
+      "status_code": 200,
+      "text_snippet": "ok"
+    },
+    "/": {
+      "method": "get",
+      "status_code": 200,
+      "text_snippet": "{\"status\":\"ok\",\"message\":\"Camaleão operacional sem dependência de banco\"}"
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,82 @@
+/*
+Advanced webhook handler (webhook_advanced.js)
+- Validates signature if STRIPE_WEBHOOK_SECRET is present
+- Uses customer id and subscription metadata to find user
+- Logs events for audit and writes to 'webhook_logs' collection (simple)
+*/
+
+const express = require('express');
+const router = express.Router();
+const stripeSecret = process.env.STRIPE_SECRET || '';
+let stripe = null;
+try{ stripe = require('stripe')(stripeSecret); }catch(e){ /* stripe not installed or not configured */ }
+
+const mongoose = require('mongoose');
+let WebhookLog = null;
+try{
+  const schema = new mongoose.Schema({eventId: String, type: String, raw: Object, createdAt: {type:Date, default:Date.now}});
+  WebhookLog = mongoose.model('WebhookLog', schema);
+}catch(e){ /* ignore if model exists */ }
+
+router.post('/stripe-webhook-advanced', express.raw({type: 'application/json'}), async (req,res)=>{
+  if(!stripe) return res.status(500).send('Stripe not configured on server.');
+  const sig = req.headers['stripe-signature'];
+  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || '';
+  let event = null;
+  try{
+    if(webhookSecret){
+      event = stripe.webhooks.constructEvent(req.body, sig, webhookSecret);
+    } else {
+      // no secret configured: parse body as json (unsafe for production)
+      event = JSON.parse(req.body.toString('utf8'));
+    }
+  }catch(err){
+    console.error('Webhook error:', err.message);
+    return res.status(400).send(`Webhook Error: ${err.message}`);
+  }
+
+  // save log
+  try{ await WebhookLog.create({eventId: event.id || '', type: event.type, raw: event}); }catch(e){ console.warn('Could not save webhook log', e); }
+
+  // handle types
+  try{
+    const obj = event.data.object;
+    if(event.type === 'checkout.session.completed'){
+      // optionally create user metadata, etc.
+      console.log('checkout.session.completed', obj.id);
+    } else if(event.type === 'invoice.payment_succeeded' || event.type === 'invoice.paid'){
+      // mark user subscriber using customer id or customer_email
+      const stripeCustomerId = obj.customer || (obj.customer && obj.customer.id) || null;
+      const customerEmail = obj.customer_email || null;
+      const User = require('../models/User');
+      let u = null;
+      if(stripeCustomerId) u = await User.findOne({stripeCustomerId: stripeCustomerId});
+      if(!u && customerEmail) u = await User.findOne({email: customerEmail});
+      if(u){
+        u.isSubscriber = true;
+        if(obj.lines && obj.lines.data && obj.lines.data[0] && obj.lines.data[0].period && obj.lines.data[0].period.end){
+          u.subscriptionUntil = new Date(obj.lines.data[0].period.end * 1000);
+        } else if(obj.period_end){
+          u.subscriptionUntil = new Date(obj.period_end * 1000);
+        } else {
+          u.subscriptionUntil = new Date(Date.now() + 30*24*60*60*1000);
+        }
+        await u.save();
+        console.log('User marked as subscriber:', u._id);
+      } else {
+        console.log('No matching user for invoice', obj.id);
+      }
+    } else if(event.type === 'customer.subscription.deleted'){
+      // revoke subscription
+      const customerId = event.data.object.customer;
+      const User = require('../models/User');
+      const u = await User.findOne({stripeCustomerId: customerId});
+      if(u){ u.isSubscriber = false; u.subscriptionUntil = null; await u.save(); }
+      console.log('Subscription canceled for customer', customerId);
+    }
+  }catch(e){ console.error('Error processing webhook', e); }
+
+  res.json({received:true});
+});
+
+module.exports = router;

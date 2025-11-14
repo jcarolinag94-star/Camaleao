@@ -1,0 +1,15 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verificar link mágico</title><link rel="stylesheet" href="styles.css"></head><body>
+<main class="container"><h1>Verificando link...</h1><div id="msg"></div></main>
+<script>
+const API = localStorage.getItem('API_URL') || 'http://localhost:4000';
+const params = new URLSearchParams(window.location.search);
+const token = params.get('token');
+if(!token) document.getElementById('msg').textContent = 'Token ausente.';
+else{
+  fetch(API + '/api/magic/verify', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({token})})
+  .then(r=>r.json()).then(data=>{
+    if(data.token){ localStorage.setItem('ENT_TOKEN', data.token); document.getElementById('msg').textContent = 'Acesso concedido. Você foi logada(o).'; setTimeout(()=>window.location.href='index.html',1500); }
+    else document.getElementById('msg').textContent = 'Erro na verificação.';
+  }).catch(e=>{ document.getElementById('msg').textContent = 'Erro de conexão.'; });
+}
+</script></body></html>

@@ -1,0 +1,1023 @@
+{
+  "package_json_exists": true,
+  "package_json": {
+    "name": "entrelinhas-backend",
+    "version": "0.1.0",
+    "main": "server.js",
+    "scripts": {
+      "start": "node server.js",
+      "dev": "nodemon server.js",
+      "test": "mocha --exit tests --recursive"
+    },
+    "dependencies": {
+      "bcrypt": "^5.1.0",
+      "cors": "^2.8.5",
+      "dotenv": "^16.0.3",
+      "express": "^4.18.2",
+      "express-validator": "^6.15.0",
+      "jsonwebtoken": "^9.0.0",
+      "mongoose": "^7.2.2",
+      "nodemailer": "^6.9.1",
+      "stripe": "^12.0.0"
+    },
+    "devDependencies": {
+      "mocha": "^11.7.5",
+      "supertest": "^7.1.4"
+    }
+  },
+  "node_version": null,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "test": "mocha --exit tests --recursive"
+  },
+  "main_entry": "server.js",
+  "file_summary_count": 2999,
+  "file_summary_sample": {
+    "server.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": true,
+        "express_import": false,
+        "app_use": true,
+        "router_def": false
+      },
+      "routes": [
+        {
+          "method": "USE",
+          "path": "/api/auth"
+        },
+        {
+          "method": "USE",
+          "path": "/api/posts"
+        },
+        {
+          "method": "USE",
+          "path": "/api/magic"
+        },
+        {
+          "method": "USE",
+          "path": "/api/moderation"
+        },
+        {
+          "method": "USE",
+          "path": "/api/moderation_admin"
+        },
+        {
+          "method": "USE",
+          "path": "/api/moderation_logs"
+        },
+        {
+          "method": "USE",
+          "path": "/api/payments"
+        },
+        {
+          "method": "USE",
+          "path": "/api/webhooks"
+        },
+        {
+          "method": "USE",
+          "path": "/api/webhooks/advanced"
+        },
+        {
+          "method": "GET",
+          "path": "/"
+        }
+      ]
+    },
+    "models/User.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "models/Post.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "models/ModerationLog.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "routes/posts.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": true,
+        "express_import": false,
+        "app_use": false,
+        "router_def": true
+      },
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/"
+        },
+        {
+          "method": "GET",
+          "path": "/"
+        },
+        {
+          "method": "GET",
+          "path": "/:id"
+        }
+      ]
+    },
+    "routes/payments.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": true,
+        "express_import": false,
+        "app_use": false,
+        "router_def": true
+      },
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/create-checkout-session"
+        }
+      ]
+    },
+    "routes/magic.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": true,
+        "express_import": false,
+        "app_use": false,
+        "router_def": true
+      },
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/request"
+        },
+        {
+          "method": "POST",
+          "path": "/verify"
+        }
+      ]
+    },
+    "routes/webhook.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": true,
+        "express_import": false,
+        "app_use": false,
+        "router_def": true
+      },
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/stripe-webhook"
+        }
+      ]
+    },
+    "routes/moderation_logs.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": true,
+        "express_import": false,
+        "app_use": false,
+        "router_def": true
+      },
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/comment/:postId"
+        }
+      ]
+    },
+    "routes/moderation_admin.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": true,
+        "express_import": false,
+        "app_use": false,
+        "router_def": true
+      },
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/flagged"
+        },
+        {
+          "method": "POST",
+          "path": "/approve/:id"
+        },
+        {
+          "method": "POST",
+          "path": "/reject/:id"
+        }
+      ]
+    },
+    "routes/auth.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": true,
+        "express_import": false,
+        "app_use": false,
+        "router_def": true
+      },
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/register"
+        },
+        {
+          "method": "POST",
+          "path": "/login"
+        }
+      ]
+    },
+    "routes/moderation.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": true,
+        "express_import": false,
+        "app_use": false,
+        "router_def": true
+      },
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/check"
+        }
+      ]
+    },
+    "routes/webhook_advanced.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": true,
+        "express_import": false,
+        "app_use": false,
+        "router_def": true
+      },
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/stripe-webhook-advanced"
+        }
+      ]
+    },
+    "node_modules/ipaddr.js": {
+      "patterns": {
+        "require": false,
+        "import": false,
+        "module_exports": false,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "tests/smoke.test.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": false,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/has-unicode/index.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/lodash.isplainobject/index.js": {
+      "patterns": {
+        "require": false,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/function-bind/implementation.js": {
+      "patterns": {
+        "require": false,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/function-bind/index.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/yocto-queue/index.js": {
+      "patterns": {
+        "require": false,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/lodash.includes/index.js": {
+      "patterns": {
+        "require": false,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/shebang-regex/index.js": {
+      "patterns": {
+        "require": false,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/tr46/index.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/node-addon-api/index.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/get-intrinsic/index.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/cross-spawn/index.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": true,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/yargs-parser/browser.js": {
+      "patterns": {
+        "require": false,
+        "import": true,
+        "module_exports": false,
+        "export_default": true,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/dotenv/config.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": false,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/hasown/index.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/ms/index.js": {
+      "patterns": {
+        "require": false,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/nodemailer/.ncurc.js": {
+      "patterns": {
+        "require": false,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/nodemailer/.prettierrc.js": {
+      "patterns": {
+        "require": false,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/mime/cli.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": false,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/mime/mime.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/fresh/index.js": {
+      "patterns": {
+        "require": false,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": true,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/log-symbols/index.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/log-symbols/browser.js": {
+      "patterns": {
+        "require": false,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/finalhandler/index.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": true,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/util-deprecate/node.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/util-deprecate/browser.js": {
+      "patterns": {
+        "require": false,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": true,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/randombytes/index.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/randombytes/test.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": false,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/randombytes/browser.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/safer-buffer/safer.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/safer-buffer/tests.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": false,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/safer-buffer/dangerous.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/body-parser/index.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": true,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/console-control-strings/index.js": {
+      "patterns": {
+        "require": false,
+        "import": false,
+        "module_exports": false,
+        "export_default": false,
+        "exports_dot": true,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/fs.realpath/old.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": false,
+        "export_default": false,
+        "exports_dot": true,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    },
+    "node_modules/fs.realpath/index.js": {
+      "patterns": {
+        "require": true,
+        "import": false,
+        "module_exports": true,
+        "export_default": false,
+        "exports_dot": false,
+        "express_require": false,
+        "express_import": false,
+        "app_use": false,
+        "router_def": false
+      },
+      "routes": []
+    }
+  },
+  "routes_detected": [
+    {
+      "file": "routes/auth.js",
+      "method": "POST",
+      "path": "/register"
+    },
+    {
+      "file": "routes/auth.js",
+      "method": "POST",
+      "path": "/login"
+    },
+    {
+      "file": "routes/magic.js",
+      "method": "POST",
+      "path": "/request"
+    },
+    {
+      "file": "routes/magic.js",
+      "method": "POST",
+      "path": "/verify"
+    },
+    {
+      "file": "routes/moderation.js",
+      "method": "POST",
+      "path": "/check"
+    },
+    {
+      "file": "routes/moderation_admin.js",
+      "method": "GET",
+      "path": "/flagged"
+    },
+    {
+      "file": "routes/moderation_admin.js",
+      "method": "POST",
+      "path": "/approve/:id"
+    },
+    {
+      "file": "routes/moderation_admin.js",
+      "method": "POST",
+      "path": "/reject/:id"
+    },
+    {
+      "file": "routes/moderation_logs.js",
+      "method": "POST",
+      "path": "/comment/:postId"
+    },
+    {
+      "file": "routes/payments.js",
+      "method": "POST",
+      "path": "/create-checkout-session"
+    },
+    {
+      "file": "routes/posts.js",
+      "method": "POST",
+      "path": "/"
+    },
+    {
+      "file": "routes/posts.js",
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "file": "routes/posts.js",
+      "method": "GET",
+      "path": "/:id"
+    },
+    {
+      "file": "routes/webhook.js",
+      "method": "POST",
+      "path": "/stripe-webhook"
+    },
+    {
+      "file": "routes/webhook_advanced.js",
+      "method": "POST",
+      "path": "/stripe-webhook-advanced"
+    }
+  ],
+  "dependencies_summary": {
+    "total_declared": 11,
+    "missing": []
+  },
+  "dependencies": {
+    "bcrypt": {
+      "dependencies": "^5.1.0",
+      "installed": true
+    },
+    "cors": {
+      "dependencies": "^2.8.5",
+      "installed": true
+    },
+    "dotenv": {
+      "dependencies": "^16.0.3",
+      "installed": true
+    },
+    "express": {
+      "dependencies": "^4.18.2",
+      "installed": true
+    },
+    "express-validator": {
+      "dependencies": "^6.15.0",
+      "installed": true
+    },
+    "jsonwebtoken": {
+      "dependencies": "^9.0.0",
+      "installed": true
+    },
+    "mongoose": {
+      "dependencies": "^7.2.2",
+      "installed": true
+    },
+    "nodemailer": {
+      "dependencies": "^6.9.1",
+      "installed": true
+    },
+    "stripe": {
+      "dependencies": "^12.0.0",
+      "installed": true
+    },
+    "mocha": {
+      "devDependencies": "^11.7.5",
+      "installed": true
+    },
+    "supertest": {
+      "devDependencies": "^7.1.4",
+      "installed": true
+    }
+  },
+  "possible_server_entries": [
+    "server.js"
+  ],
+  "listen_files": [
+    "server.js",
+    "node_modules/mocha/browser-entry.js",
+    "node_modules/mocha/mocha.js",
+    "node_modules/minipass/index.js",
+    "node_modules/send/index.js",
+    "node_modules/component-emitter/index.js",
+    "node_modules/unpipe/index.js",
+    "node_modules/chokidar/handler.js",
+    "node_modules/signal-exit/index.js",
+    "node_modules/depd/index.js",
+    "node_modules/mocha/lib/runner.js",
+    "node_modules/mocha/node_modules/minipass/dist/commonjs/index.js",
+    "node_modules/mocha/node_modules/minipass/dist/esm/index.js",
+    "node_modules/mocha/lib/nodejs/reporters/parallel-buffered.js",
+    "node_modules/foreground-child/node_modules/signal-exit/dist/cjs/index.js",
+    "node_modules/foreground-child/node_modules/signal-exit/dist/mjs/index.js",
+    "node_modules/express/lib/application.js",
+    "node_modules/mongodb/lib/change_stream.js",
+    "node_modules/mongodb/lib/encrypter.js",
+    "node_modules/mongodb/lib/sdam/topology.js",
+    "node_modules/https-proxy-agent/dist/agent.js",
+    "node_modules/superagent/dist/superagent.js",
+    "node_modules/superagent/dist/superagent.min.js",
+    "node_modules/superagent/lib/node/index.js",
+    "node_modules/readable-stream/lib/_stream_readable.js",
+    "node_modules/chokidar/esm/handler.js",
+    "node_modules/node-fetch/lib/index.es.js",
+    "node_modules/node-fetch/lib/index.js",
+    "node_modules/js-yaml/dist/js-yaml.js",
+    "node_modules/js-yaml/dist/js-yaml.min.js",
+    "node_modules/js-yaml/lib/loader.js",
+    "node_modules/stripe/cjs/StripeEmitter.js",
+    "node_modules/stripe/esm/StripeEmitter.js",
+    "node_modules/mongoose/dist/browser.umd.js",
+    "node_modules/mongoose/lib/schema.js",
+    "node_modules/mongoose/lib/document.js",
+    "node_modules/mongoose/lib/connection.js",
+    "node_modules/mongoose/lib/cursor/AggregationCursor.js",
+    "node_modules/mongoose/lib/cursor/QueryCursor.js",
+    "node_modules/mongoose/lib/helpers/promiseOrCallback.js",
+    "node_modules/supertest/lib/test.js"
+  ],
+  "database_decision": "USE_MOCKS",
+  "env_example_path": ".env.production.example"
+}

@@ -1,0 +1,61 @@
+INSTALL STDOUT:
+
+up to date in 916ms
+
+
+INSTALL STDERR:
+npm notice
+npm notice New major version of npm available! 10.9.4 -> 11.6.2
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.6.2
+npm notice To update run: npm install -g npm@11.6.2
+npm notice
+
+
+TEST STDOUT:
+
+
+TEST STDERR:
+
+ Exception during run: Error: Cannot find module 'morgan'
+Require stack:
+- /notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/server.js
+- /notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/tests/smoke.test.js
+[90m    at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)[39m
+[90m    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)[39m
+[90m    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)[39m
+[90m    at Function._load (node:internal/modules/cjs/loader:1192:37)[39m
+[90m    at TracingChannel.traceSync (node:diagnostics_channel:328:14)[39m
+[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)[39m
+[90m    at Module.require (node:internal/modules/cjs/loader:1463:12)[39m
+[90m    at require (node:internal/modules/helpers:147:16)[39m
+    at Object.<anonymous> [90m(/notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/[39mserver.js:12:16[90m)[39m
+[90m    at Module._compile (node:internal/modules/cjs/loader:1706:14)[39m
+[90m    at Object..js (node:internal/modules/cjs/loader:1839:10)[39m
+[90m    at Module.load (node:internal/modules/cjs/loader:1441:32)[39m
+[90m    at Function._load (node:internal/modules/cjs/loader:1263:12)[39m
+[90m    at TracingChannel.traceSync (node:diagnostics_channel:328:14)[39m
+[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)[39m
+[90m    at Module.require (node:internal/modules/cjs/loader:1463:12)[39m
+[90m    at require (node:internal/modules/helpers:147:16)[39m
+    at Object.<anonymous> [90m(/notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/[39mtests/smoke.test.js:2:13[90m)[39m
+[90m    at Module._compile (node:internal/modules/cjs/loader:1706:14)[39m
+[90m    at Object..js (node:internal/modules/cjs/loader:1839:10)[39m
+[90m    at Module.load (node:internal/modules/cjs/loader:1441:32)[39m
+[90m    at Function._load (node:internal/modules/cjs/loader:1263:12)[39m
+[90m    at TracingChannel.traceSync (node:diagnostics_channel:328:14)[39m
+[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)[39m
+[90m    at cjsLoader (node:internal/modules/esm/translators:309:5)[39m
+[90m    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:202:7)[39m
+[90m    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)[39m
+[90m    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)[39m
+    at async formattedImport [90m(/notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/[39mnode_modules/[4mmocha[24m/lib/nodejs/esm-utils.js:10:14[90m)[39m
+    at async Object.requireModule [as requireOrImport] [90m(/notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/[39mnode_modules/[4mmocha[24m/lib/nodejs/esm-utils.js:102:30[90m)[39m
+    at async exports.loadFilesAsync [90m(/notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/[39mnode_modules/[4mmocha[24m/lib/nodejs/esm-utils.js:152:20[90m)[39m
+    at async singleRun [90m(/notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/[39mnode_modules/[4mmocha[24m/lib/cli/run-helpers.js:168:3[90m)[39m
+    at async exports.handler [90m(/notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/[39mnode_modules/[4mmocha[24m/lib/cli/run.js:379:5[90m)[39m {
+  code: [32m'MODULE_NOT_FOUND'[39m,
+  requireStack: [
+    [32m'/notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/server.js'[39m,
+    [32m'/notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/tests/smoke.test.js'[39m
+  ]
+}

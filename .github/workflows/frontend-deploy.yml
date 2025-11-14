@@ -1,0 +1,16 @@
+name: Frontend Deploy (Vercel)
+on:
+  push:
+    paths:
+      - 'frontend-static/**'
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Deploy to Vercel (uses Vercel Git Integration)
+        run: echo "If using Vercel Git, push to main and Vercel will deploy automatically. Alternatively use Vercel CLI here."

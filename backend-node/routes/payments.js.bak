@@ -1,0 +1,30 @@
+const express = require('express');
+const router = express.Router();
+const stripeSecret = process.env.STRIPE_SECRET || '';
+if(!stripeSecret){
+  console.warn('Stripe secret not configured. Payments endpoints will not work until STRIPE_SECRET is set.');
+}
+let stripe = null;
+try{ stripe = require('stripe')(stripeSecret); }catch(e){ /* ignore if not installed */ }
+
+// Create checkout session for a subscription or one-time product
+router.post('/create-checkout-session', async (req,res)=>{
+  if(!stripe) return res.status(500).json({msg:'Stripe not configured on server.'});
+  try{
+    const {priceId, successUrl, cancelUrl, customerEmail} = req.body;
+    const session = await stripe.checkout.sessions.create({
+      mode: 'subscription',
+      payment_method_types: ['card'],
+      line_items: [{price: priceId, quantity: 1}],
+      success_url: successUrl || 'https://yourdomain.com/success',
+      cancel_url: cancelUrl || 'https://yourdomain.com/cancel',
+      customer_email: customerEmail || undefined
+    });
+    res.json({url: session.url, id: session.id});
+  }catch(e){
+    console.error('Stripe error', e);
+    res.status(500).json({msg:'Stripe error', error: e.message});
+  }
+});
+
+module.exports = router;

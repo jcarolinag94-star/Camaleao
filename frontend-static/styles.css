@@ -1,0 +1,12 @@
+body{font-family:Inter, Arial, sans-serif; background:#070708; color:#eee; margin:0}
+.container{max-width:900px;margin:0 auto;padding:20px}
+.brand{font-family:Playfair Display, serif;color:#c9a15a;text-decoration:none}
+.site-header{padding:12px 0;border-bottom:1px solid #222}
+.btn{background:#7f3647;color:#fff;padding:8px 12px;border-radius:8px;border:none}
+.post{background:#111;padding:12px;border-radius:8px;margin-bottom:12px}
+.excerpt{color:#bdb5b5}
+
+/* UI refinements add-on */
+.hero{padding:40px 0;text-align:center}
+.card{background:#0f0f10;padding:14px;border-radius:12px;margin-bottom:12px}
+.cta{background:#c9a15a;color:#070708;padding:10px 16px;border-radius:999px;text-decoration:none}

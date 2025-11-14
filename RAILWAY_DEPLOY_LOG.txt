@@ -1,0 +1,85 @@
+RAILWAY_DEPLOY_SIMULATION LOG
+
+Start time: Wed Nov 12 19:54:27 2025
+
+
+ENV VARS USED:
+
+NODE_ENV=production
+
+MONGO_URI=mongodb://localhost:27017/entrelinhas
+
+STRIPE_SECRET=mock_stripe_key
+
+JWT_SECRET=mock_jwt_secret
+
+PORT=5010
+
+
+SERVER OUTPUT TAIL (stdout):
+
+
+> entrelinhas-backend@0.1.0 start
+> node server.js
+
+Server running on port 5010
+
+
+
+SERVER OUTPUT TAIL (stderr):
+
+
+
+
+SMOKE TESTS:
+
+/: {'status_code': 200, 'text_snippet': '{"status":"ok","message":"Camaleão operacional sem dependência de banco"}'}
+
+/api/auth/register: {'status_code': 201, 'text_snippet': '{"ok":true,"user":{"id":"mock-user-1","email":"test@example.com"}}'}
+
+/api/auth/login: {'status_code': 200, 'text_snippet': '{"ok":true,"token":"mock-jwt-token","user":{"id":"mock-user-1"}}'}
+
+/api/posts: {'status_code': 200, 'text_snippet': '{"ok":true,"posts":[{"id":"mock-post-1","title":"Mock Title"}]}'}
+
+/api/moderation/check: {'status_code': 200, 'text_snippet': '{"ok":true,"allowed":true,"reason":"mocked"}'}
+
+
+SUMMARY JSON:
+
+{
+  "action": "supervised_deploy_simulation_local",
+  "start_time": 1762977267.486179,
+  "steps": [
+    "env_set",
+    {
+      "npm_start_pid": 721
+    }
+  ],
+  "server_started_locally": true,
+  "stdout_tail": "\n> entrelinhas-backend@0.1.0 start\n> node server.js\n\nServer running on port 5010\n",
+  "stderr_tail": "",
+  "tests": {
+    "/": {
+      "status_code": 200,
+      "text_snippet": "{\"status\":\"ok\",\"message\":\"Camale\u00e3o operacional sem depend\u00eancia de banco\"}"
+    },
+    "/api/auth/register": {
+      "status_code": 201,
+      "text_snippet": "{\"ok\":true,\"user\":{\"id\":\"mock-user-1\",\"email\":\"test@example.com\"}}"
+    },
+    "/api/auth/login": {
+      "status_code": 200,
+      "text_snippet": "{\"ok\":true,\"token\":\"mock-jwt-token\",\"user\":{\"id\":\"mock-user-1\"}}"
+    },
+    "/api/posts": {
+      "status_code": 200,
+      "text_snippet": "{\"ok\":true,\"posts\":[{\"id\":\"mock-post-1\",\"title\":\"Mock Title\"}]}"
+    },
+    "/api/moderation/check": {
+      "status_code": 200,
+      "text_snippet": "{\"ok\":true,\"allowed\":true,\"reason\":\"mocked\"}"
+    }
+  },
+  "killed": true,
+  "end_time": 1762977270.0908554
+}

@@ -1,0 +1,69 @@
+const express = require('express');
+const router = express.Router();
+const stripeSecret = process.env.STRIPE_SECRET || '';
+let stripe = null;
+try{ stripe = require('stripe')(stripeSecret); }catch(e){ /* stripe not installed or not configured */ }
+
+// Endpoint to receive Stripe webhooks (e.g., invoice.payment_succeeded, customer.subscription.created)
+router.post('/stripe-webhook', express.raw({type: 'application/json'}), async (req,res)=>{
+  if(!stripe) return res.status(500).send('Stripe not configured');
+  const sig = req.headers['stripe-signature'];
+  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || '';
+  if(!sig || !webhookSecret) return res.status(400).send('Missing signature or webhook secret');
+  let event;
+  try{
+    event = stripe.webhooks.constructEvent(req.body, sig, webhookSecret);
+  }catch(err){
+    console.error('Webhook signature verification failed.', err.message);
+    return res.status(400).send(`Webhook Error: ${err.message}`);
+  }
+
+  // Handle different event types
+  switch(event.type){
+    case 'checkout.session.completed':
+      // You may grant access here or create subscription record
+      console.log('Checkout session completed', event.data.object.id);
+      break;
+    case 'invoice.payment_succeeded':
+      console.log('Payment succeeded for invoice', event.data.object.id);
+      try{
+        // attempt to mark user as subscriber based on customer metadata (adjust as needed)
+        const obj = event.data.object;
+        // try to use stripe customer id first
+        const stripeCustomerId = obj.customer || (obj.customer && obj.customer.id) || null;
+        const customerEmail = obj.customer_email || null;
+        try{
+          const User = require('../models/User');
+          (async ()=>{
+            let u = null;
+            if(stripeCustomerId) u = await User.findOne({stripeCustomerId: stripeCustomerId});
+            if(!u && customerEmail) u = await User.findOne({email: customerEmail});
+            if(u){
+              u.isSubscriber = true;
+              // if invoice has period_end use it; fallback to 30 days
+              if(obj.lines && obj.lines.data && obj.lines.data[0] && obj.lines.data[0].period && obj.lines.data[0].period.end){
+                u.subscriptionUntil = new Date(obj.lines.data[0].period.end * 1000);
+              } else if(obj.period_end){
+                u.subscriptionUntil = new Date(obj.period_end * 1000);
+              } else {
+                u.subscriptionUntil = new Date(Date.now() + 30*24*60*60*1000);
+              }
+              await u.save();
+              console.log('Marked user as subscriber:', u.email || u._id);
+            }
+          })();
+        }catch(e){ console.error('Error marking subscriber', e); }
+
+      }catch(e){ console.error('Error marking subscriber', e); }
+      break;
+    case 'customer.subscription.deleted':
+      console.log('Subscription canceled', event.data.object.id);
+      // TODO: revoke premium access
+      break;
+    default:
+      console.log(`Unhandled event type ${event.type}`);
+  }
+  res.json({received:true});
+});
+
+module.exports = router;

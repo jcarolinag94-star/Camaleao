@@ -1,0 +1,57 @@
+{
+  "summary": "Planned safe autofixes: create backups, add conditional server listen, add root health-check independent of DB, ensure test scripts, do not change package.json type automatically.",
+  "backups_created": [
+    "backend-node/server.js.bak"
+  ],
+  "recommended_changes": [
+    {
+      "file": "backend-node/server.js or app entry",
+      "action": "Ensure module exports app object and listen is conditional (if require.main === module) so tests can import app without starting server."
+    },
+    {
+      "file": "backend-node/routes/root.js or server.js",
+      "action": "Add explicit health-check route GET / that returns 200 independent of DB connectivity."
+    },
+    {
+      "file": "package.json",
+      "action": "Do NOT change \"type\" automatically. If full ESM migration desired, handle in separate step. Add test script if missing: \"test\":\"mocha --exit\""
+    },
+    {
+      "file": "tests/smoke.test.js",
+      "action": "Ensure existence of smoke test that imports app and runs basic endpoints with supertest."
+    }
+  ],
+  "applied_changes": [
+    {
+      "file": "backend-node/server.js",
+      "changes": [
+        "added_health_route_if_missing",
+        "replaced_app_listen_with_conditional",
+        "added_module_exports"
+      ],
+      "timestamp": 1763150419.0917568
+    },
+    {
+      "step": 6,
+      "action": "USE_MOCKS_set",
+      "files_updated": [
+        ".env.production.example",
+        "backend-node/.env.production.example",
+        "Procfile",
+        "railway.json",
+        "README_DEPLOY.md",
+        "REBUILD_LOG.txt",
+        "STRUCTURE_ANALYSIS.json",
+        "BRANCH.txt"
+      ],
+      "timestamp": 1763152179.9387405
+    },
+    {
+      "step": "ANALISAR_SERVER_E_CORRIGIR",
+      "action": "Applied mock route fixes",
+      "files_created": [],
+      "timestamp": 1763152432.498993
+    }
+  ],
+  "notes": "No source modifications applied yet. These are planned safe autofixes. Awaiting execution permission to apply changes. However backups for server candidates were created."
+}

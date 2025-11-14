@@ -1,0 +1,10 @@
+{
+  "start_time": 1763153147.0772133,
+  "status": "failed_to_start",
+  "details": {
+    "pid": 833,
+    "error": "Server did not respond on http://127.0.0.1:3000 within timeout",
+    "server_stdout_tail": "\n> entrelinhas-backend@0.1.0 start\n> node server.js\n\n",
+    "server_stderr_tail": "node:internal/modules/cjs/loader:1386\n  throw err;\n  ^\n\nError: Cannot find module 'morgan'\nRequire stack:\n- /notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/server.js\n\u001b[90m    at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)\u001b[39m\n\u001b[90m    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)\u001b[39m\n\u001b[90m    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1192:37)\u001b[39m\n\u001b[90m    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)\u001b[39m\n\u001b[90m    at Module.require (node:internal/modules/cjs/loader:1463:12)\u001b[39m\n\u001b[90m    at require (node:internal/modules/helpers:147:16)\u001b[39m\n    at Object.<anonymous> \u001b[90m(/notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/\u001b[39mserver.js:12:16\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1706:14)\u001b[39m {\n  code: \u001b[32m'MODULE_NOT_FOUND'\u001b[39m,\n  requireStack: [\n    \u001b[32m'/notebooks/deployments/14358440/25628493/extracted_entrelinhas/backend-node/server.js'\u001b[39m\n  ]\n}\n\nNode.js v22.21.0\n"
+  }
+}

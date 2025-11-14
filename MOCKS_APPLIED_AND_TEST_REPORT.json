@@ -1,0 +1,29 @@
+{
+  "action": "create_mocks_and_test",
+  "modified_files": [
+    "routes/auth.js",
+    "routes/magic.js",
+    "routes/moderation.js",
+    "routes/moderation_admin.js",
+    "routes/moderation_logs.js",
+    "routes/payments.js",
+    "routes/posts.js",
+    "routes/webhook.js",
+    "routes/webhook_advanced.js"
+  ],
+  "backups": [
+    "routes/auth.js.bak",
+    "routes/magic.js.bak",
+    "routes/moderation.js.bak",
+    "routes/moderation_admin.js.bak",
+    "routes/moderation_logs.js.bak",
+    "routes/payments.js.bak",
+    "routes/posts.js.bak",
+    "routes/webhook.js.bak",
+    "routes/webhook_advanced.js.bak"
+  ],
+  "errors": [
+    "failed_to_start_server:'server'"
+  ],
+  "tests": {}
+}

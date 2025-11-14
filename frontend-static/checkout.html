@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assine — Entre Linhas e Silêncios</title><link rel="stylesheet" href="styles.css"></head><body>
+<header class="site-header"><div class="container"><a class="brand" href="index.html">Entre Linhas e Silêncios</a></div></header>
+<main class="container"><section class="hero"><h1>Assine o Clube da Palavra</h1><p>Assinatura mensal — destaques, oficinas e acesso à área reservada.</p>
+<button id="checkoutBtn" class="btn">Assinar R$9,90/mês</button>
+<div id="msg"></div>
+</section></main>
+<script>
+const API = localStorage.getItem('API_URL') || 'http://localhost:4000';
+document.getElementById('checkoutBtn').addEventListener('click', async ()=>{
+  try{
+    const res = await fetch(API + '/api/payments/create-checkout-session', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ priceId: process.env_PRICE_ID || 'price_XXXXXXXX', successUrl: window.location.href, cancelUrl: window.location.href })
+    });
+    const data = await res.json();
+    if(data.url) window.location.href = data.url;
+    else document.getElementById('msg').textContent = 'Erro iniciando checkout. Configure STRIPE_SECRET e PRICE_ID no backend.';
+  }catch(e){
+    console.error(e);
+    document.getElementById('msg').textContent = 'Erro ao conectar com o servidor.';
+  }
+});
+</script>
+</body></html>

@@ -1,0 +1,23 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Moderação — Entre Linhas e Silêncios</title><link rel='stylesheet' href='../styles.css'></head><body>
+<main class='container'><h1>Painel de Moderação</h1>
+<p>Lista de posts sinalizados. Pesquise por título ou conteúdo e navegue entre páginas. Aprove ou rejeite.</p>
+<input id='q' placeholder='Pesquisar título ou conteúdo'> <button onclick='search()'>Buscar</button>
+<div id='list'></div><div id='commentBox' style='margin-top:20px;'><h3>Registrar ação</h3><input id='modPostId' placeholder='Post ID'><input id='modNote' placeholder='Observação'><select id='modAction'><option value='approve'>Aprovar</option><option value='reject'>Rejeitar</option><option value='flag'>Marcar</option></select><button onclick='sendAction()'>Enviar</button></div>
+<div id='pager'></div></main>
+<script>
+const API = localStorage.getItem('API_URL') || 'http://localhost:4000';
+const token = localStorage.getItem('ENT_TOKEN');
+if(!token) document.getElementById('list').innerHTML='<p>Você precisa estar autenticado como moderador.</p>';
+else{
+  let page = 1; const limit = 10; function load(){ const q = document.getElementById('q').value || ''; fetch(API + '/api/moderation_admin/flagged?page='+page+'&limit='+limit+'&q='+encodeURIComponent(q), {headers:{'x-auth-token':token}}).then(r=>r.json()).then(posts=>{
+    const c = document.getElementById('list');
+    if(!posts || posts.length===0) c.innerHTML='<p>Nenhum post sinalizado.</p>';
+    else c.innerHTML = posts.map(p=>`<div class="post"><h3>${p.title||'Sem título'}</h3><p>${(p.content||'').slice(0,300)}</p><button onclick="approve('${p._id}')">Aprovar</button> <button onclick="reject('${p._id}')">Rejeitar</button></div>`).join('');
+  }); }
+function search(){ page = 1; load(); } function prev(){ if(page>1){ page--; load(); }} function next(){ page++; load(); } load(); function approve(id){ fetch(API + '/api/moderation_admin/approve/' + id, {method:'POST', headers:{'x-auth-token':token}}).then(()=>location.reload()); }
+function reject(id){ fetch(API + '/api/moderation_admin/reject/' + id, {method:'POST', headers:{'x-auth-token':token}}).then(()=>location.reload()); }
+</script></body></html>
+
+<script>
+function sendAction(){ const token = localStorage.getItem('ENT_TOKEN'); const postId = document.getElementById('modPostId').value; const note = document.getElementById('modNote').value; const action = document.getElementById('modAction').value; fetch(API + '/api/moderation_logs/comment/' + postId, {method:'POST', headers:{'Content-Type':'application/json','x-auth-token':token}, body: JSON.stringify({moderatorId: null, action, note})}).then(r=>r.json()).then(()=>{ alert('Ação registrada'); location.reload(); }).catch(e=>alert('Erro')) }
+</script>

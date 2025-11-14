@@ -1,0 +1,12 @@
+{
+  "action": "revert_commonjs_and_test",
+  "backend_exists": true,
+  "original_type": "module",
+  "type_removed": true,
+  "npm_available": true,
+  "install_returncode": 0,
+  "install_stdout_tail": "",
+  "install_stderr_tail": "",
+  "test_script": null,
+  "test_skipped": true
+}
